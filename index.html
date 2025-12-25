@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta para Sergio - 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      overflow: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 50%, #0d1b2a 100%);
+      font-family: 'Cormorant Garamond', serif;
+      padding: 20px;
+    }
+
+    .card-container {
+      width: 460px;
+      height: 680px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      border: 3px solid #d4af37;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.15);
+      overflow: hidden;
+    }
+
+    .front {
+      background: linear-gradient(160deg, #0f1c2e 0%, #162a3d 50%, #0d1b2a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 35px;
+      z-index: 2;
+    }
+
+    .back {
+      background: linear-gradient(160deg, #0f1c2e 0%, #162a3d 50%, #0d1b2a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+
+    .corner {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-color: #d4af37;
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .corner--tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .corner--tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+    .corner--bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+    .corner--br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    .front-content { text-align: center; }
+
+    .recipient {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #f4e4bc;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 24px;
+      background: linear-gradient(135deg, #d4af37, #f4e4bc, #d4af37);
+      color: #0d1b2a;
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #d4af37;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #f4e4bc;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 0 auto 22px;
+    }
+
+    .description {
+      font-size: 16px;
+      color: #c5d0db;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .highlight { color: #d4af37; font-weight: 600; }
+
+    .benefits { text-align: left; margin: 0 auto 22px; max-width: 340px; }
+
+    .benefits-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #f4e4bc;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #e8e8e8;
+      line-height: 1.5;
+    }
+
+    .benefit-icon { color: #d4af37; font-size: 10px; margin-top: 5px; }
+
+    .hint {
+      position: absolute;
+      bottom: 18px;
+      font-size: 11px;
+      color: rgba(212,175,55,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-illustration { width: 100%; max-width: 340px; margin-bottom: 25px; }
+
+    .back-recipient {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #f4e4bc;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .back-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .back-message {
+      font-size: 18px;
+      color: #c5d0db;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .back-year {
+      font-size: 14px;
+      color: #f4e4bc;
+      letter-spacing: 6px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .card-container { width: 340px; height: 600px; }
+      .front { padding: 25px 20px; }
+      .title { font-size: 20px; }
+      .description, .benefit { font-size: 13px; }
+      .back-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card" onclick="this.classList.toggle('flipped')">
+      
+      <!-- FRONT -->
+      <div class="front">
+        <div class="corner corner--tl"></div>
+        <div class="corner corner--tr"></div>
+        <div class="corner corner--bl"></div>
+        <div class="corner corner--br"></div>
+        
+        <div class="front-content">
+          <p class="recipient">✦ Para Ti ✦</p>
+          <div class="badge">Versión Premium</div>
+          <h1 class="title">Actualización Amistad 2026</h1>
+          <p class="subtitle">(Sin reembolso)</p>
+          <div class="divider"></div>
+          <p class="description">
+            Después de un 2025 inolvidable, me doy cuenta de lo 
+            <span class="highlight">afortunado que soy de tenerte cerca.</span><br><br>
+            Gracias por las risas y por ser parte de mi vida.
+          </p>
+          <p class="benefits-title">Este año 2026 el trato sigue igual:</p>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-icon">◆</span><span>12 meses de apoyo para lo que sea</span></div>
+            <div class="benefit"><span class="benefit-icon">◆</span><span>365 días para coleccionar buenos momentos</span></div>
+            <div class="benefit"><span class="benefit-icon">◆</span><span>Un suministro ilimitado de nuevos recuerdos inolvidables</span></div>
+          </div>
+        </div>
+        <span class="hint">← Toca para girar →</span>
+      </div>
+      
+      <!-- BACK -->
+      <div class="back">
+        <div class="corner corner--tl"></div>
+        <div class="corner corner--tr"></div>
+        <div class="corner corner--bl"></div>
+        <div class="corner corner--br"></div>
+        
+        <svg class="back-illustration" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4af37"/>
+              <stop offset="50%" stop-color="#f4e4bc"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </linearGradient>
+            <linearGradient id="champagneFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f4e4bc" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0.4"/>
+            </linearGradient>
+            <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          
+          <!-- Subtle radial glow behind glasses -->
+          <circle cx="150" cy="140" r="120" fill="url(#gold)" opacity="0.08"/>
+          
+          <!-- Left champagne glass -->
+          <g transform="translate(150,160) rotate(-15)">
+            <!-- Glass bowl -->
+            <path d="M-45,-90 Q-50,-50 -30,-10 L-30,60 L-45,65 L-45,75 L-15,75 L-15,65 L-30,60 L-30,-10 Q-10,-50 -15,-90 Z" 
+                  fill="none" stroke="url(#gold)" stroke-width="3"/>
+            <!-- Champagne liquid -->
+            <path d="M-44,-85 Q-48,-50 -30,-15 L-30,-15 Q-12,-50 -16,-85 Z" 
+                  fill="url(#champagneFill)"/>
+            <!-- Glass shine -->
+            <path d="M-42,-80 Q-44,-50 -32,-20" stroke="url(#glassShine)" stroke-width="4" fill="none"/>
+            <!-- Bubbles -->
+            <circle cx="-35" cy="-70" r="2.5" fill="#f4e4bc" opacity="0.9"/>
+            <circle cx="-28" cy="-55" r="2" fill="#f4e4bc" opacity="0.7"/>
+            <circle cx="-38" cy="-45" r="1.5" fill="#f4e4bc" opacity="0.8"/>
+            <circle cx="-25" cy="-75" r="1.5" fill="#f4e4bc" opacity="0.6"/>
+            <circle cx="-32" cy="-35" r="2" fill="#f4e4bc" opacity="0.7"/>
+          </g>
+          
+          <!-- Right champagne glass -->
+          <g transform="translate(150,160) rotate(15)">
+            <!-- Glass bowl -->
+            <path d="M15,-90 Q10,-50 30,-10 L30,60 L15,65 L15,75 L45,75 L45,65 L30,60 L30,-10 Q50,-50 45,-90 Z" 
+                  fill="none" stroke="url(#gold)" stroke-width="3"/>
+            <!-- Champagne liquid -->
+            <path d="M16,-85 Q12,-50 30,-15 L30,-15 Q48,-50 44,-85 Z" 
+                  fill="url(#champagneFill)"/>
+            <!-- Glass shine -->
+            <path d="M18,-80 Q16,-50 28,-20" stroke="url(#glassShine)" stroke-width="4" fill="none"/>
+            <!-- Bubbles -->
+            <circle cx="35" cy="-65" r="2.5" fill="#f4e4bc" opacity="0.9"/>
+            <circle cx="28" cy="-50" r="2" fill="#f4e4bc" opacity="0.7"/>
+            <circle cx="38" cy="-40" r="1.5" fill="#f4e4bc" opacity="0.8"/>
+            <circle cx="25" cy="-78" r="1.5" fill="#f4e4bc" opacity="0.6"/>
+            <circle cx="32" cy="-30" r="2" fill="#f4e4bc" opacity="0.7"/>
+          </g>
+          
+          <!-- Sparkles at clink point -->
+          <g transform="translate(150,70)">
+            <!-- Central star burst -->
+            <polygon points="0,-20 -3,-8 -15,-8 -5,0 -9,12 0,5 9,12 5,0 15,-8 3,-8" fill="#f4e4bc" opacity="0.9"/>
+            <!-- Surrounding sparkles -->
+            <circle cx="0" cy="-25" r="3" fill="#fff" opacity="0.8"/>
+            <circle cx="-18" cy="-10" r="2.5" fill="#f4e4bc" opacity="0.7"/>
+            <circle cx="18" cy="-10" r="2.5" fill="#f4e4bc" opacity="0.7"/>
+            <circle cx="-12" cy="8" r="2" fill="#f4e4bc" opacity="0.6"/>
+            <circle cx="12" cy="8" r="2" fill="#f4e4bc" opacity="0.6"/>
+            <!-- Small dots -->
+            <circle cx="-25" cy="-5" r="1.5" fill="#d4af37" opacity="0.5"/>
+            <circle cx="25" cy="-5" r="1.5" fill="#d4af37" opacity="0.5"/>
+            <circle cx="0" cy="15" r="1.5" fill="#d4af37" opacity="0.5"/>
+            <circle cx="-8" cy="-18" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="8" cy="-18" r="1" fill="#fff" opacity="0.6"/>
+          </g>
+          
+          <!-- Decorative corner accents -->
+          <path d="M10,10 L40,10 L40,13 L13,13 L13,40 L10,40 Z" fill="#d4af37" opacity="0.4"/>
+          <path d="M290,10 L260,10 L260,13 L287,13 L287,40 L290,40 Z" fill="#d4af37" opacity="0.4"/>
+          <path d="M10,270 L40,270 L40,267 L13,267 L13,240 L10,240 Z" fill="#d4af37" opacity="0.4"/>
+          <path d="M290,270 L260,270 L260,267 L287,267 L287,240 L290,240 Z" fill="#d4af37" opacity="0.4"/>
+        </svg>
+        
+        <h2 class="back-title">¡Feliz Año Nuevo!</h2>
+        <p class="back-message">Por muchos más momentos juntos.<br>Un abrazo fuerte, Ramón ✨</p>
+        <p class="back-year">✦ 2026 ✦</p>
+      </div>
+      
+    </div>
+  </div>
+</body>
+</html>
